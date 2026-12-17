@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
 
       await sendWhatsAppText(
         seller.phone,
-        `🎉 Congratulations *${seller.business_name}*! Your SafeBuy AI seller account is now *VERIFIED*.\n\nBuyers can now purchase your items safely with Escrow.\n\n💡 *WhatsApp Seller Commands:*\n• List new item: *ADD Product Name | Price | City*\n• View active orders: *ORDERS*\n• Complete delivery: *VERIFY <6-digit-code>*`
+        `🎉 Congratulations *${seller.business_name}*! Your Save seller account is now *VERIFIED*.\n\nBuyers can now purchase your items safely with Escrow.\n\n💡 *WhatsApp Seller Commands:*\n• List new item: *ADD Product Name | Price | City*\n• View active orders: *ORDERS*\n• Complete delivery: *VERIFY <6-digit-code>*`
       );
     }
     return NextResponse.json({ success: true });

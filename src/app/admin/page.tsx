@@ -69,7 +69,7 @@ export default function AdminDashboardPage() {
 
   if (!authenticated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#06090E] p-5 text-white">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[#f6f8fb] p-5 text-[#0b1b3f]">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -79,7 +79,7 @@ export default function AdminDashboardPage() {
         >
           <div className="flex items-center gap-2 text-emerald-400 font-bold text-lg">
             <Lock className="w-5 h-5" />
-            <span>SafeBuy Admin Center</span>
+            <span>Save Admin Center</span>
           </div>
           <p className="text-xs text-slate-400">
             Note: You can also manage orders directly via WhatsApp using{' '}
@@ -119,8 +119,15 @@ export default function AdminDashboardPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#06090E] text-white p-6 md:p-10">
+    <div className="min-h-screen bg-[#f6f8fb] text-[#0b1b3f] p-6 md:p-10">
       <div className="max-w-7xl mx-auto">
+        <nav className="mb-6 flex items-center justify-between" aria-label="Save navigation">
+          <Link href="/" className="mb-6 flex items-center gap-2">
+            <img src="/logos/save_app_icon.svg" alt="" className="h-9 w-9" />
+            <span className="font-heading text-xl font-bold">Save</span>
+          </Link>
+        </nav>
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
             <Link
@@ -130,9 +137,9 @@ export default function AdminDashboardPage() {
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Storefront</span>
             </Link>
-            <div className="flex items-center gap-2.5 text-emerald-400 font-extrabold text-2xl">
+            <div className="flex items-center gap-2.5 text-[#1a4fd6] font-extrabold text-2xl">
               <ShieldCheck className="w-7 h-7" />
-              <span>SafeBuy Operations Center</span>
+              <span>Save Operations Center</span>
             </div>
           </div>
 

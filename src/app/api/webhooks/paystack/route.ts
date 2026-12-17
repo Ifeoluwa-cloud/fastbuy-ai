@@ -92,7 +92,7 @@ export async function POST(request: Request) {
     if (buyer?.phone) {
       await sendWhatsAppText(
         buyer.phone,
-        `✅ Payment received for SafeBuy order #${order.id}. Keep your order conversation here and follow the delivery instructions before sharing any confirmation code.`,
+        `✅ Payment received for Save order #${order.id}. Keep your order conversation here and follow the delivery instructions before sharing any confirmation code.`,
         order.id,
       );
     }

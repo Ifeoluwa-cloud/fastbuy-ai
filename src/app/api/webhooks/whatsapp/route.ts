@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
 
         await sendWhatsAppText(
           senderPhone,
-          `✅ *Product Listed Live!*\n• Item: ${prodName}\n• Price: ₦${Number(priceStr).toLocaleString()}\n• Location: ${prodLocation}\n\nBuyers can now find and buy it via SafeBuy AI.`
+          `✅ *Product Listed Live!*\n• Item: ${prodName}\n• Price: ₦${Number(priceStr).toLocaleString()}\n• Location: ${prodLocation}\n\nBuyers can now find and buy it via Save.`
         );
         return NextResponse.json({ status: 'seller_product_added' }, { status: 200 });
       }
@@ -172,7 +172,7 @@ export async function POST(req: NextRequest) {
       if (!order || user?.role !== 'seller' || order.seller_id !== user.id) {
         await sendWhatsAppText(
           senderPhone,
-          '❌ INVALID CODE. Do NOT hand over the product! Ask the buyer for their valid 6-digit SafeBuy code.'
+          '❌ INVALID CODE. Do NOT hand over the product! Ask the buyer for their valid 6-digit Save code.'
         );
         return NextResponse.json({ status: 'invalid_code' }, { status: 200 });
       }
@@ -349,7 +349,7 @@ export async function POST(req: NextRequest) {
 
         await sendWhatsAppText(
           senderPhone,
-          `🔒 *SafeBuy Escrow Summary (Order #${newOrder.id})*\n\n` +
+          `🔒 *Save Escrow Summary (Order #${newOrder.id})*\n\n` +
             `• Item: ${selectedProduct.name}\n` +
             `• Item Price: ₦${selectedProduct.price.toLocaleString()}\n` +
             `• Delivery Fee: ₦${chosen.fee.toLocaleString()}\n` +
@@ -398,7 +398,7 @@ export async function POST(req: NextRequest) {
     if (parsed.intent === 'GREETING') {
       await sendWhatsAppText(
         senderPhone,
-        `👋 Welcome to *SafeBuy AI*! Shop safely from verified Nigerian sellers with 100% escrow protection.\n\nWhat do you want to buy today? (e.g., _"iPhone 13 under 360k in Lagos"_ or _"Samsung S22"_)`
+        `👋 Welcome to *Save*! Shop safely from verified Nigerian sellers with 100% escrow protection.\n\nWhat do you want to buy today? (e.g., _"iPhone 13 under 360k in Lagos"_ or _"Samsung S22"_)`
       );
       return NextResponse.json({ status: 'greeted' }, { status: 200 });
     }

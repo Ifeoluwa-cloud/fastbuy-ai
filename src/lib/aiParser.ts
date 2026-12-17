@@ -68,7 +68,7 @@ export async function parseBuyerMessage(message: string): Promise<ParsedBuyerInt
         {
           role: 'system',
           content:
-            'You are the intent extraction engine for SafeBuy AI, a Nigerian shopping assistant. Understand both English and Nigerian Pidgin, including phrases like "abeg find me", "wey dey", "for Lagos", and "wey no pass 350k". Extract only product search keywords, maximum budget in Naira (convert "350k" to 350000), and Nigerian city/location if mentioned. If the user greets you (including "how far"), return GREETING. If the user asks how to sell or register as a vendor, return SELLER_HELP.',
+            'You are the intent extraction engine for Save, a Nigerian shopping assistant. Understand both English and Nigerian Pidgin, including phrases like "abeg find me", "wey dey", "for Lagos", and "wey no pass 350k". Extract only product search keywords, maximum budget in Naira (convert "350k" to 350000), and Nigerian city/location if mentioned. If the user greets you (including "how far"), return GREETING. If the user asks how to sell or register as a vendor, return SELLER_HELP.',
         },
         { role: 'user', content: message },
       ],

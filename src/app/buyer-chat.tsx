@@ -37,10 +37,10 @@ const suggestions: Record<ChatLanguage, string[]> = {
 
 const welcomeMessages: Record<ChatLanguage, string> = {
   pidgin: 'How far! Wetin you dey find today? Tell me your budget or location too—make I help you find am.',
-  english: 'Hi, I’m SafeBuy. Tell me what you’re looking for, your budget, or where you’d like to shop.',
+  english: 'Hi, I’m Save. Tell me what you’re looking for, your budget, or where you’d like to shop.',
 };
 
-export default function BuyerChat({ botNumber }: { botNumber: string }) {
+export default function BuyerChat({ botNumber, standalone = false }: { botNumber: string; standalone?: boolean }) {
   const [language, setLanguage] = useState<ChatLanguage>('pidgin');
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -105,11 +105,11 @@ export default function BuyerChat({ botNumber }: { botNumber: string }) {
   }
 
   return (
-    <section aria-label="Shop with SafeBuy" className="buyer-chat">
+    <section aria-label="Shop with Save" className={`buyer-chat${standalone ? ' buyer-chat-standalone' : ''}`}>
       <div className="chat-topline">
         <div className="chat-brand-icon"><ShieldCheck size={18} /></div>
         <div className="min-w-0">
-          <p className="chat-brand-name">SafeBuy shopping assistant</p>
+          <p className="chat-brand-name">Save shopping assistant</p>
           <p className="chat-brand-status"><span className="status-dot" /> {language === 'pidgin' ? 'I dey help you find am' : 'Here to help you find it'}</p>
         </div>
         <div className="ml-auto flex flex-col items-end gap-2">
@@ -139,7 +139,7 @@ export default function BuyerChat({ botNumber }: { botNumber: string }) {
               {message.products && message.products.length > 0 && (
                 <div className="product-results">
                   {message.products.map((product) => {
-                    const whatsappText = `Hi SafeBuy, I found ${product.name} listed for ₦${product.price.toLocaleString()} in ${product.location}. Can you help me check availability and the next steps?`;
+                    const whatsappText = `Hi Save, I found ${product.name} listed for ₦${product.price.toLocaleString()} in ${product.location}. Can you help me check availability and the next steps?`;
                     const whatsappLink = `https://wa.me/${botNumber}?text=${encodeURIComponent(whatsappText)}`;
                     return (
                       <article className="product-card" key={product.id}>

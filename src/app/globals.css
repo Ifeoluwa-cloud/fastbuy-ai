@@ -1,17 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #06090e;
-  --surface: #0b1118;
-  --surface-elevated: #111923;
-  --foreground: #f8fafc;
-  --muted: #94a3b8;
-  --brand: #34d399;
+  --background: #f6f8fb;
+  --surface: #ffffff;
+  --surface-elevated: #eef2f7;
+  --foreground: #0b1b3f;
+  --muted: #3b4a6b;
+  --brand: #1a4fd6;
+  --cyan: #2dd4df;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-navy: #0f2f7a;
+  --color-royal: #1a4fd6;
+  --color-cyan: #2dd4df;
+  --color-ink: #0b1b3f;
+  --color-paper: #f6f8fb;
+  --color-mist: #eef2f7;
+  --font-heading: var(--font-heading), "Space Grotesk", sans-serif;
 }
 
 * {
@@ -25,11 +33,9 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(circle at 50% -20%, rgba(52, 211, 153, 0.10), transparent 28rem),
-    var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f8fb;
+  color: #0b1b3f;
+  font-family: var(--font-inter), Inter, Arial, Helvetica, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -56,6 +62,7 @@ a,
 input,
 select {
   -webkit-tap-highlight-color: transparent;
+  color-scheme: light;
 }
 
 button:focus-visible,
@@ -108,8 +115,8 @@ select:focus-visible {
 }
 
 .chat-language-switch button[aria-pressed="true"] {
-  color: #052e25;
-  background: #6ee7b7;
+  color: #0b1b3f;
+  background: #2dd4df;
 }
 
 .chat-language-note {
@@ -133,7 +140,7 @@ select:focus-visible {
   flex: 0 0 auto;
   place-items: center;
   color: #042f2e;
-  background: linear-gradient(135deg, #6ee7b7, #2dd4bf);
+  background: linear-gradient(135deg, #2dd4df, #1a4fd6);
 }
 
 .chat-brand-icon {
@@ -161,7 +168,7 @@ select:focus-visible {
   height: 0.42rem;
   margin-right: 0.3rem;
   border-radius: 50%;
-  background: #34d399;
+  background: #2dd4df;
   vertical-align: 0.05rem;
 }
 
@@ -393,8 +400,8 @@ select:focus-visible {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 0.7rem;
-  color: #042f2e;
-  background: #34d399;
+  color: #ffffff;
+  background: #1a4fd6;
   transition: background 160ms ease, opacity 160ms ease;
 }
 
@@ -414,6 +421,71 @@ select:focus-visible {
   text-align: center;
 }
 
+/* Compatibility overrides: old Emerald/Tailwind utilities use the Save brand palette. */
+.text-emerald-300,
+.text-emerald-400,
+.text-emerald-500,
+.text-teal-200,
+.text-teal-300,
+.text-teal-400 {
+  color: #1a4fd6 !important;
+}
+
+.bg-emerald-300,
+.bg-emerald-400,
+.bg-emerald-500,
+.bg-teal-500,
+.bg-teal-600,
+.bg-emerald-400\/10,
+.bg-emerald-500\/15,
+.bg-emerald-500\/20,
+.bg-emerald-500\/30 {
+  background-color: #1a4fd6 !important;
+}
+
+.border-emerald-300\/15,
+.border-emerald-400\/15,
+.border-emerald-400\/25,
+.border-emerald-500\/25,
+.border-teal-300\/20 {
+  border-color: rgba(26, 79, 214, 0.28) !important;
+}
+
+/* Light Save surfaces: keep old utility text readable after rebranding. */
+.text-slate-400,
+.text-slate-500,
+.text-slate-600 {
+  color: #3b4a6b !important;
+}
+
+.bg-slate-50,
+.bg-slate-50\/80,
+.bg-slate-950\/80,
+.bg-slate-900\/90 {
+  background-color: #ffffff !important;
+}
+
+.border-white\/10,
+.border-white\/5,
+.border-white\/7,
+.border-white\/8,
+.border-white\/9 {
+  border-color: #dfe6f1 !important;
+}
+
+.bg-white\/\[0\.035\],
+.bg-white\/3,
+.bg-white\/5 {
+  background-color: #ffffff !important;
+}
+
+.admin-light-card,
+.bg-white\/\[0\.03\] {
+  background-color: #ffffff !important;
+  border-color: #dfe6f1 !important;
+  color: #0b1b3f !important;
+}
+
 @media (max-width: 520px) {
   .chat-live-label { font-size: 0.5rem; }
   .chat-messages { min-height: 14rem; padding-right: 0.7rem; padding-left: 0.7rem; }
@@ -421,9 +493,41 @@ select:focus-visible {
   .message-bubble { max-width: 94%; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@media (min-width: 1024px) {
+  .buyer-chat-standalone { max-height: calc(100vh - 150px); }
+  .buyer-chat-standalone .chat-messages { min-height: 0; height: calc(100vh - 410px); max-height: 36rem; }
+}
+
+@media (max-width: 1023px) {
+  .buyer-chat-standalone .chat-messages { min-height: 18rem; max-height: calc(100vh - 290px); }
+}
+
+.buyer-chat-standalone {
+  border-color: #dfe6f1;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(15, 47, 122, 0.12);
+}
+
+.buyer-chat-standalone .chat-topline { background: #0f2f7a; border-bottom: 0; }
+.buyer-chat-standalone .chat-brand-icon { background: #ffffff; color: #0f2f7a; }
+.buyer-chat-standalone .chat-brand-name { color: #ffffff; }
+.buyer-chat-standalone .chat-brand-status { color: #d7e2f7; }
+.buyer-chat-standalone .chat-live-label { color: #a7f3f5; }
+.buyer-chat-standalone .chat-language-switch { border-color: rgba(255,255,255,.18); background: rgba(5,20,55,.28); }
+.buyer-chat-standalone .chat-language-switch button { color: #d7e2f7; }
+.buyer-chat-standalone .chat-language-switch button[aria-pressed="true"] { background: #2dd4df; color: #0b1b3f; }
+.buyer-chat-standalone .chat-messages { background: #f8fafc; }
+.buyer-chat-standalone .message-assistant { border-color: #dfe6f1; background: #eef2f7; color: #0b1b3f; }
+.buyer-chat-standalone .message-user { border-color: #b9c9ef; background: #dfe8fb; color: #0b1b3f; }
+.buyer-chat-standalone .assistant-avatar { background: #0f2f7a; color: #ffffff; }
+.buyer-chat-standalone .chat-composer { border-color: #cbd5e5; background: #ffffff; }
+.buyer-chat-standalone .chat-composer input { color: #0b1b3f; }
+.buyer-chat-standalone .chat-composer button { background: #1a4fd6; color: #ffffff; }
+.buyer-chat-standalone .chat-suggestions button { border-color: #d8e0ec; background: #ffffff; color: #17387b; }
+.buyer-chat-standalone .chat-language-note { color: #64748b; }
+.buyer-chat-standalone .chat-language-note strong { color: #1a4fd6; }
+.buyer-chat-standalone .text-slate-400,
+.buyer-chat-standalone .text-slate-500,
+.buyer-chat-standalone .chat-disclaimer {
+  color: #64748b !important;
 }

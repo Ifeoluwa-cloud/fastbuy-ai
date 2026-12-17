@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const grotesk = Space_Grotesk({
   subsets: ['latin'],
+  weight: ['500', '700'],
   variable: '--font-heading',
 });
 
 export const metadata: Metadata = {
-  title: 'SafeBuy AI — Find Products from Nigerian Sellers',
+  title: 'Save — Find it. Book it. Pay safely.',
   description:
-    'Search seller-approved product listings in plain language. Compare prices and locations, then continue on WhatsApp to confirm availability and order details.',
+    'Save is an AI shopping assistant that finds sellers, secures bookings, and protects payments until delivery is confirmed.',
 };
 
 export default function RootLayout({
@@ -20,11 +21,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body
-        suppressHydrationWarning
-        className={`${inter.className} ${plusJakartaSans.variable} bg-[#06090E] text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950`}
-      >
+    <html lang="en">
+      <body suppressHydrationWarning className={`${inter.variable} ${grotesk.variable} antialiased`}>
         {children}
       </body>
     </html>

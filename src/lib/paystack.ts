@@ -18,7 +18,7 @@ export async function initializeEscrowPayment(
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        email: `${buyerPhone}@safebuy.ng`,
+        email: `${buyerPhone}@save.ng`,
         amount: Math.round(amountNaira * 100),
         reference,
         channels: ['bank_transfer', 'card', 'ussd'],
@@ -123,7 +123,7 @@ export async function releaseSellerFunds(orderId: number) {
       source: 'balance',
       amount: Math.round(sellerPayout * 100),
       recipient: recipientCode,
-      reason: `SafeBuy Escrow Release - Order #${order.id}`,
+      reason: `Save Escrow Release - Order #${order.id}`,
     }),
   });
 
