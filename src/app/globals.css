@@ -531,3 +531,10 @@ select:focus-visible {
 .buyer-chat-standalone .chat-disclaimer {
   color: #64748b !important;
 }
+
+@media (max-width: 639px) {
+  .phone-mockup-safe,
+  [class*="rounded-[48px]"] {
+    max-width: calc(100vw - 32px);
+  }
+}

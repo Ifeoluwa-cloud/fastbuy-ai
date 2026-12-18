@@ -11,6 +11,8 @@ import {
   ChevronRight,
   CircleHelp,
   CreditCard,
+  Menu,
+  X,
   PackageCheck,
   MessageCircle,
   Search,
@@ -45,32 +47,51 @@ export default function HomePage() {
   ];
 
   const [activeFeature, setActiveFeature] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#f6f8fb] text-[#0b1b3f]">
-      <header className="border-b border-[#e1e7f0] bg-white/90 backdrop-blur-xl">
-        <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8" aria-label="Main navigation">
+      <header className="relative z-40 border-b border-[#e1e7f0] bg-white/90 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-8" aria-label="Main navigation">
           <Link href="/" className="flex items-center gap-2.5" aria-label="Save home">
-            <img src="/logos/save_app_icon.svg" alt="" className="h-10 w-10" />
-            <span className="font-heading text-2xl font-bold tracking-tight">Save</span>
+            <img src="/logos/save_app_icon.svg" alt="" className="h-9 w-9 sm:h-10 sm:w-10" />
+            <span className="font-heading text-xl font-bold tracking-tight sm:text-2xl">Save</span>
           </Link>
+
           <div className="hidden items-center rounded-full bg-[#e4eaf3] p-1 sm:flex">
             <Link href="/" aria-current="page" className="rounded-full bg-[#0f2f7a] px-5 py-2.5 text-sm font-bold text-white">Buyers</Link>
             <Link href="/business" className="rounded-full px-5 py-2.5 text-sm font-bold text-[#0f2f7a]">Sellers</Link>
           </div>
-          <div className="flex items-center gap-2 text-sm font-bold">
+
+          <div className="hidden items-center gap-2 text-sm font-bold sm:flex">
             <a href="#how-it-works" className="hidden px-2 py-2 text-[#0f2f7a] lg:inline">How it works</a>
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0f2f7a] px-5 py-3 text-white transition hover:bg-[#1a4fd6]"><MessageCircle size={17} /><span className="hidden sm:inline">Chat on WhatsApp</span><span className="sm:hidden">WhatsApp</span></a>
-            <Link href="/chat" className="hidden items-center gap-2 rounded-full border border-[#cbd5e5] px-4 py-2 text-[#0f2f7a] sm:inline-flex"><MessageCircle size={16} />Web chat</Link>
+            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0f2f7a] px-4 py-2.5 text-white"><MessageCircle size={17} />Chat on WhatsApp</a>
+            <Link href="/chat" className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e5] px-4 py-2 text-[#0f2f7a]"><MessageCircle size={16} />Web chat</Link>
           </div>
+
+          <button type="button" aria-expanded={mobileMenuOpen} aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} onClick={() => setMobileMenuOpen((open) => !open)} className="flex h-11 w-11 items-center justify-center rounded-full border border-[#cbd5e5] text-[#0f2f7a] sm:hidden">
+            {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
+
+          {mobileMenuOpen && (
+            <div className="absolute left-5 right-5 top-[72px] z-50 rounded-2xl border border-[#dfe6f1] bg-white p-3 shadow-[0_20px_60px_rgba(15,47,122,.18)] sm:hidden">
+              <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+                <Link href="/" onClick={() => setMobileMenuOpen(false)} aria-current="page" className="rounded-xl bg-[#e3f8fa] px-4 py-3 text-sm font-bold text-[#0f2f7a]">Buyers</Link>
+                <Link href="/business" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-bold text-[#0f2f7a]">Sellers</Link>
+                <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-bold text-[#0f2f7a]">How it works</a>
+                <Link href="/chat" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 rounded-xl border border-[#cbd5e5] px-4 py-3 text-sm font-bold text-[#0f2f7a]"><MessageCircle size={17} />Web chat</Link>
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="mt-1 flex items-center justify-center gap-2 rounded-xl bg-[#0f2f7a] px-4 py-3 text-sm font-bold text-white"><MessageCircle size={17} />Chat on WhatsApp</a>
+              </nav>
+            </div>
+          )}
         </nav>
       </header>
 
-      <section className="mx-auto flex max-w-7xl flex-col items-center px-5 pb-16 pt-14 text-center sm:px-8 sm:pt-20 lg:pb-24">
+      <section className="mx-auto flex max-w-7xl flex-col items-center px-5 pb-12 pt-10 text-center sm:px-8 sm:pt-20 sm:pb-16 lg:pb-24">
         <div className="inline-flex items-center gap-2 rounded-full bg-[#e3f8fa] px-4 py-2.5 text-sm font-bold text-[#0f2f7a]"><ShieldCheck size={18} className="text-[#1a4fd6]" />Your payment is held until delivery is confirmed</div>
-        <h1 className="mt-7 max-w-4xl font-heading text-5xl font-bold leading-[0.98] tracking-tight text-[#0b1b3f] sm:text-6xl lg:text-[76px]">Find it. <span className="text-[#1a4fd6]">Book it.</span><br />Pay safely.</h1>
+        <h1 className="mt-7 max-w-4xl font-heading text-4xl font-bold leading-[0.98] tracking-tight text-[#0b1b3f] sm:text-6xl lg:text-[76px]">Find it. <span className="text-[#1a4fd6]">Book it.</span><br />Pay safely.</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#3b4a6b] sm:text-xl">Tell Save what you need in a chat. It finds the right listing, helps secure the order, and protects your payment until it arrives.</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex w-full max-w-md flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
           <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center gap-2 rounded-full bg-[#0f2f7a] px-8 font-bold text-white transition hover:bg-[#1a4fd6]"><MessageCircle size={19} />Chat on WhatsApp</a>
           <Link href="/chat" className="inline-flex h-14 items-center justify-center gap-2 rounded-full border-2 border-[#0f2f7a] px-8 font-bold text-[#0f2f7a] transition hover:bg-white"><MessageCircle size={18} />Use web chat instead</Link>
         </div>
@@ -85,8 +106,8 @@ export default function HomePage() {
                 <div className="max-w-[88%] rounded-2xl border border-[#bfe8ea] bg-[#e3f8fa] px-4 py-3 text-sm font-bold text-[#0f2f7a]">Payment stays protected until you confirm delivery.</div>
               </div>
             </div>
-            <div className="flex min-h-72 items-center justify-center bg-[#0f2f7a] p-8">
-              <div className="h-[420px] w-[260px] overflow-hidden rounded-[38px] border-[8px] border-[#091d45] bg-[#e9eef5] text-left shadow-2xl">
+            <div className="flex min-h-72 items-center justify-center bg-[#0f2f7a] p-3 min-[390px]:p-5 sm:p-8">
+              <div className="flex h-[440px] w-[220px] max-w-full shrink-0 flex-col overflow-hidden rounded-[38px] border-[8px] border-[#091d45] bg-[#e9eef5] min-[390px]:h-[460px] min-[390px]:w-[230px] sm:h-[520px] sm:w-[260px] lg:h-[580px] lg:w-[300px]">
                 <div className="flex items-center gap-2 bg-[#0f2f7a] px-4 py-3 text-sm font-bold text-white"><img src="/logos/save_app_icon.svg" alt="" className="h-7 w-7" />Save</div>
                 <div className="flex flex-col gap-3 p-4">
                   <div className="ml-auto max-w-[82%] rounded-2xl rounded-br-md bg-[#1a4fd6] px-3 py-2.5 text-xs text-white">I need a phone under ₦350k.</div>
@@ -122,7 +143,7 @@ export default function HomePage() {
               })}
             </div>
             <div className="flex flex-[1_1_320px] justify-center">
-              <div className="flex h-[580px] w-[300px] shrink-0 flex-col overflow-hidden rounded-[48px] border-[10px] border-[#091d45] bg-[#e9eef5]">
+              <div className="flex h-[440px] w-[220px] max-w-full shrink-0 flex-col overflow-hidden rounded-[38px] border-[8px] border-[#091d45] bg-[#e9eef5] min-[390px]:h-[460px] min-[390px]:w-[230px] sm:h-[520px] sm:w-[260px] lg:h-[580px] lg:w-[300px]">
                 <div className="flex items-center gap-2.5 bg-[#0f2f7a] px-[18px] py-3.5 font-medium text-white"><img src="/logos/save_app_icon.svg" alt="" className="h-7 w-7" />Save</div>
                 <div className="flex flex-1 flex-col gap-2.5 p-4 text-left">
                   {activeFeature === 0 && <>
@@ -223,7 +244,7 @@ function LegacyHomePage() {
             <a className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-4 py-2.5 font-bold text-slate-950 shadow-md shadow-emerald-500/15 transition hover:bg-emerald-300" href={buyerWaLink} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="h-4 w-4" /><span className="hidden sm:inline">Chat on WhatsApp</span><span className="sm:hidden">WhatsApp</span>
             </a>
-          </div>
+          </div }
         </nav>
         <div className="mx-auto max-w-7xl px-5 pb-3 sm:hidden sm:px-8">
           <div aria-label="Choose your SafeBuy experience" className="flex w-fit items-center rounded-full border border-white/10 bg-white/4 p-1">
